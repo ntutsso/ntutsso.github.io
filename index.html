@@ -7,7 +7,12 @@
 <meta property="og:title" content="NTUT SSO Lab">
 <meta property="og:description" content="Soft Semiconductor & Optoelectronics Lab (SSO Lab), Department of Molecular Science and Engineering, National Taipei University of Technology. Conjugated polymers, perovskite quantum dots, photosynaptic transistors and neuromorphic optoelectronics.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/banner_no_shoes.jpg">
+<meta property="og:url" content="https://ntutsso.github.io/">
+<meta property="og:image" content="https://ntutsso.github.io/img/banner_web.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ntutsso.github.io/">
 <title>NTUT SSO Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +76,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent); outline-of
 .brand b{font-family:var(--display); font-size:22px; font-weight:600; letter-spacing:.005em}
 .brand span{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
 
-nav.main{margin-left:auto; display:flex; align-items:center; gap:2px; flex-wrap:wrap}
+nav.main{margin-left:6px; display:flex; align-items:center; gap:2px; flex-wrap:wrap}
 nav.main a{
   font-size:16px; color:var(--ink-2); text-decoration:none;
   padding:8px 13px; border-radius:7px; white-space:nowrap; display:inline-block;
@@ -94,12 +99,14 @@ nav.main a.active{color:var(--accent-ink); background:var(--accent-soft); font-w
 }
 .navgroup.open .submenu{display:flex}
 .submenu a{font-size:15.5px; padding:8px 12px; border-radius:6px}
-.theme-btn{
+.theme-btn,.menu-btn{
   border:1px solid var(--line-strong); background:transparent; color:var(--ink-2);
   font-family:var(--mono); font-size:12.5px; letter-spacing:.06em;
   padding:7px 12px; border-radius:7px; cursor:pointer; white-space:nowrap;
 }
-.theme-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
+.theme-btn{margin-left:auto}
+.menu-btn{display:none}
+.theme-btn:hover,.menu-btn:hover{border-color:var(--accent); color:var(--accent-ink)}
 
 /* ================= pages ================= */
 .page{padding-block:52px 84px}
@@ -125,7 +132,7 @@ nav.main a.active{color:var(--accent-ink); background:var(--accent-soft); font-w
 }
 .hero::before{
   content:""; position:absolute; inset:0; z-index:-2;
-  background-image:url("img/banner_no_shoes.jpg");
+  background-image:url("img/banner_web.jpg");
   background-size:cover; background-position:50% 62%;
   transform:scale(1.04);
 }
@@ -238,7 +245,7 @@ figure.fig figcaption{margin-top:10px; font-size:14.5px; color:var(--ink-3); lin
 .cv-list li span{font-family:var(--mono); font-size:13px; color:var(--ink-3); letter-spacing:.01em}
 
 /* ================= research ================= */
-.res-block{border-top:1px solid var(--line); padding-block:34px; display:grid; grid-template-columns:210px 1fr; gap:42px}
+.res-block{border-top:1px solid var(--line); padding-block:34px; display:grid; grid-template-columns:210px minmax(0,1fr); gap:42px}
 .res-block:last-of-type{border-bottom:1px solid var(--line)}
 .res-block .label{font-family:var(--mono); font-size:12.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3)}
 .res-block .label b{display:block; font-family:var(--display); font-size:1.5rem; font-weight:400; letter-spacing:-.012em; color:var(--ink); text-transform:none; margin-top:10px; line-height:1.2}
@@ -309,6 +316,7 @@ figure.fig figcaption{margin-top:10px; font-size:14.5px; color:var(--ink-3); lin
 /* ================= gallery ================= */
 .gal{display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:26px 22px}
 .gal figure.fig img{aspect-ratio:4/3; object-fit:cover; cursor:zoom-in; transition:filter .18s ease}
+.figrow figure.fig img.zoom{width:100%; height:auto; aspect-ratio:auto; object-fit:contain; background:#fff; padding:8px; cursor:zoom-in}
 .gal figure.fig img:hover{filter:brightness(1.06) saturate(1.04)}
 
 /* lightbox */
@@ -320,6 +328,11 @@ figure.fig figcaption{margin-top:10px; font-size:14.5px; color:var(--ink-3); lin
 #lb[data-open="1"]{display:flex}
 #lb figure{margin:0; max-width:min(1100px,100%); max-height:100%; display:flex; flex-direction:column; gap:14px}
 #lb img{max-width:100%; max-height:76vh; object-fit:contain; border-radius:10px; display:block; margin-inline:auto}
+@media (max-width:760px){
+  #lb.wide figure{width:100%}
+  #lb.wide .lb-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  #lb.wide img{max-width:none; max-height:none; width:1000px; border-radius:0}
+}
 #lb figcaption{
   color:#CBD8D8; font-size:15.5px; text-align:center; line-height:1.6;
   max-width:70ch; margin-inline:auto;
@@ -353,12 +366,31 @@ footer{border-top:1px solid var(--line); padding-block:36px; font-size:14.5px; c
 footer .wrap{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center}
 footer .fmono{font-family:var(--mono); font-size:12.5px; letter-spacing:.07em}
 
+@media (max-width:1050px){
+  .topbar .wrap{gap:10px}
+  .menu-btn{display:block; order:2; margin-left:auto; min-height:42px; padding-inline:16px}
+  .theme-btn{order:3; margin-left:0; min-height:42px}
+  nav.main{
+    display:none; order:4; width:100%; margin-left:0; padding-block:6px 14px;
+    flex-direction:column; align-items:stretch; flex-wrap:nowrap;
+    max-height:calc(100vh - 66px); max-height:calc(100dvh - 66px); overflow-y:auto;
+  }
+  .topbar.menu-open nav.main{display:flex}
+  nav.main a{padding:11px 12px; font-size:17px}
+  .navgroup > a{width:100%}
+  .navgroup > a::after,.navgroup::after,.navgroup.open::after{display:none}
+  .submenu,.navgroup.open .submenu{
+    display:flex; position:static; min-width:0; padding:0 0 4px 14px;
+    background:none; border:0; border-radius:0; box-shadow:none;
+  }
+  .submenu a{padding:9px 12px; font-size:16px}
+}
 @media (max-width:920px){
   .pillars{grid-template-columns:1fr}
   .pi{grid-template-columns:1fr; gap:34px}
   .pi-card{position:static}
   .cv-grid{grid-template-columns:1fr; gap:30px}
-  .res-block{grid-template-columns:1fr; gap:14px}
+  .res-block{grid-template-columns:minmax(0,1fr); gap:14px}
   .contact{grid-template-columns:1fr; gap:34px}
   .news-item{grid-template-columns:1fr; gap:5px}
 }
@@ -368,11 +400,6 @@ footer .fmono{font-family:var(--mono); font-size:12.5px; letter-spacing:.07em}
   .hero{padding-block:40px 14px}
   .pub{grid-template-columns:1fr; gap:0}
   .pub .idx{display:none}
-  nav.main{margin-left:0; width:100%; padding-bottom:10px; gap:0}
-  nav.main a{padding:7px 10px; font-size:15.5px}
-  .navgroup{position:static}
-  .submenu{left:22px; right:22px; min-width:0}
-  .topbar .wrap{padding-top:10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
@@ -418,6 +445,7 @@ img { max-width: 100%; }
       <a href="#/gallery" data-page="gallery">Gallery</a>
       <a href="#/contact" data-page="contact">Contact Us</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <button class="theme-btn" id="themeBtn" type="button">Theme</button>
   </div>
 </header>
@@ -514,7 +542,7 @@ img { max-width: 100%; }
 
     <div class="pi">
       <aside class="pi-card">
-        <img class="portrait" src="img/01_prof_chen_portrait.jpg" alt="Portrait of Prof. Wei-Cheng Chen">
+        <img loading="lazy" decoding="async" class="portrait" src="img/01_prof_chen_portrait.jpg" alt="Portrait of Prof. Wei-Cheng Chen">
         <h3>陳威丞</h3>
         <div class="role">Wei-Cheng Chen · Assistant Professor</div>
         <dl>
@@ -593,7 +621,7 @@ img { max-width: 100%; }
           <p>We focus on molecular design, doping strategies, energy-level engineering, and nanoscale morphology control of soft semiconductor materials. By systematically investigating the relationships among molecular structure, nanoscale morphology, optical properties, and electrical behaviour, we aim to establish fundamental structure–property correlations — in particular the light–charge–material interaction mechanisms, combining optical characterisation, charge carrier dynamics, energy-level modulation, and interfacial engineering into a physics-based understanding that links material design to device function.</p>
           <div class="figrow">
             <figure class="fig" style="max-width:100%;width:100%">
-              <img src="img/image.png" alt="Perovskite quantum dot research overview: Q-2D orientation, ligand exchange, and Sr doping (2021–2026)" style="width:100%;max-height:320px;object-fit:contain">
+              <img loading="lazy" decoding="async" src="img/research_materials_overview.jpg" alt="Perovskite quantum dot research overview: Q-2D orientation, ligand exchange, and Sr doping (2021–2026)" class="zoom">
               <figcaption>Research overview: perovskite QD synthesis, surface engineering, and structural control (2021–2026).</figcaption>
             </figure>
           </div>
@@ -605,21 +633,21 @@ img { max-width: 100%; }
           <p>We develop solution-processable thin-film technologies for polymer and hybrid semiconductor materials, including phase separation behaviour, process optimisation, and interfacial engineering. These efforts improve processing stability and reproducibility on large-area, low-temperature, and flexible substrates, making it realistic to translate laboratory-scale materials into practical applications.</p>
           <div class="figrow">
             <figure class="fig">
-              <img src="img/06_synthesis_flask.jpg" alt="Round-bottom flask holding a golden reaction mixture on a heating mantle">
+              <img loading="lazy" decoding="async" src="img/06_synthesis_flask.jpg" alt="Round-bottom flask holding a golden reaction mixture on a heating mantle">
               <figcaption>Solution synthesis of the nanocrystal precursors.</figcaption>
             </figure>
             <figure class="fig">
-              <img src="img/09_electrospun_film.jpg" alt="Large-area electrospun film hanging in a fume hood">
+              <img loading="lazy" decoding="async" src="img/09_electrospun_film.jpg" alt="Large-area electrospun film hanging in a fume hood">
               <figcaption>SWCNT electrode on flexible substrate for stretchable optoelectronic devices.</figcaption>
             </figure>
           </div>
           <div class="figrow">
             <figure class="fig">
-              <img src="img/process_transfer.jpg" alt="Soft substrate fabrication and thin-film transfer technique">
+              <img loading="lazy" decoding="async" src="img/process_transfer.jpg" alt="Soft substrate fabrication and thin-film transfer technique">
               <figcaption>Soft substrate fabrication &amp; transfer technique.</figcaption>
             </figure>
             <figure class="fig">
-              <img src="img/process_transistor_measurement.jpg" alt="Transistor electrical measurement using probe station under microscope">
+              <img loading="lazy" decoding="async" src="img/process_transistor_measurement.jpg" alt="Transistor electrical measurement using probe station under microscope">
               <figcaption>Transistor electrical measurement.</figcaption>
             </figure>
           </div>
@@ -631,7 +659,7 @@ img { max-width: 100%; }
           <p>At the device level, our research extends to lasers, photodetectors, soft optoelectronic devices, and neuromorphic/synaptic optoelectronic devices. We place particular emphasis on ultralow-power operation, the integration of in-sensor and in-memory computing, and biomimetic electronic functionality for next-generation intelligent electronics and artificial neural systems.</p>
           <div class="figrow">
             <figure class="fig" style="max-width:100%;width:100%">
-              <img src="img/research_advanced_electronics.png" alt="Advanced Electronics research overview: LED, Laser, FET memory, and Neuromorphic Electronics (2021–2026)" style="width:100%;max-height:320px;object-fit:contain">
+              <img loading="lazy" decoding="async" src="img/research_electronics_overview.jpg" alt="Advanced Electronics research overview: LED, Laser, FET memory, and Neuromorphic Electronics (2021–2026)" class="zoom">
               <figcaption>Advanced electronics overview: perovskite LED, Laser, FET memory, and neuromorphic devices (2021–2026).</figcaption>
             </figure>
           </div>
@@ -716,7 +744,7 @@ img { max-width: 100%; }
       <div class="kicker">Peer-reviewed journals</div>
       <h1>Publications</h1>
       <div class="rule"></div>
-      <p class="sub">Journal articles, 2020–2025. For the complete and continuously updated record, see <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <p class="sub">Journal articles since 2020. For the complete and continuously updated record, see <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>.</p>
     </div>
     <div class="pubbar" id="pubbar"></div>
     <div id="pubRoot"></div>
@@ -733,15 +761,15 @@ img { max-width: 100%; }
       <p class="sub">Synthesis, thin-film processing, optical measurement, and device characterisation — what the work actually looks like.</p>
     </div>
     <div class="gal">
-      <figure class="fig"><img src="img/03_qd_vials_emission.jpg" alt="A row of vials holding quantum dot solutions emitting red through blue under ultraviolet light"><figcaption>Perovskite quantum dot solutions, composition series 1:0 → 0:1, under UV.</figcaption></figure>
-      <figure class="fig"><img src="img/06_synthesis_flask.jpg" alt="Golden reaction mixture in a round-bottom flask on a heating mantle"><figcaption>Hot-injection synthesis in progress.</figcaption></figure>
-      <figure class="fig"><img src="img/07_hands_pipetting.jpg" alt="Gloved hands transferring solution with a pipette at the bench"><figcaption>Precursor handling at the bench.</figcaption></figure>
-      <figure class="fig"><img src="img/05_green_emissive_film.jpg" alt="A thin film emitting bright green light in a darkened room"><figcaption>Green electroluminescence from a processed thin film.</figcaption></figure>
-      <figure class="fig"><img src="img/04_optical_setup_laser.jpg" alt="Optical bench with mirrors, lenses and a green laser beam"><figcaption>Optical bench for photoluminescence and lasing measurements.</figcaption></figure>
-      <figure class="fig"><img src="img/10_probe_station.jpg" alt="Probe station with microscope used for electrical device measurement"><figcaption>Probe station for transistor characterisation.</figcaption></figure>
-      <figure class="fig"><img src="img/09_electrospun_film.jpg" alt="SWCNT electrode on flexible substrate"><figcaption>SWCNT electrode on flexible substrate.</figcaption></figure>
-      <figure class="fig"><img src="img/08_lab_bench.jpg" alt="Sample vials and instruments on a laboratory bench"><figcaption>Sample preparation area.</figcaption></figure>
-      <figure class="fig"><img src="img/perovskite_qd_synthesis.jpg" alt="Perovskite quantum dot synthesis in a round-bottom flask with ice bath"><figcaption>Perovskite quantum dot synthesis.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/03_qd_vials_emission.jpg" alt="A row of vials holding quantum dot solutions emitting red through blue under ultraviolet light"><figcaption>Perovskite quantum dot solutions, composition series 1:0 → 0:1, under UV.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/06_synthesis_flask.jpg" alt="Golden reaction mixture in a round-bottom flask on a heating mantle"><figcaption>Hot-injection synthesis in progress.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/07_hands_pipetting.jpg" alt="Gloved hands transferring solution with a pipette at the bench"><figcaption>Precursor handling at the bench.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/05_green_emissive_film.jpg" alt="A thin film emitting bright green light in a darkened room"><figcaption>Green electroluminescence from a processed thin film.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/04_optical_setup_laser.jpg" alt="Optical bench with mirrors, lenses and a green laser beam"><figcaption>Optical bench for photoluminescence and lasing measurements.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/10_probe_station.jpg" alt="Probe station with microscope used for electrical device measurement"><figcaption>Probe station for transistor characterisation.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/09_electrospun_film.jpg" alt="SWCNT electrode on flexible substrate"><figcaption>SWCNT electrode on flexible substrate.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/08_lab_bench.jpg" alt="Sample vials and instruments on a laboratory bench"><figcaption>Sample preparation area.</figcaption></figure>
+      <figure class="fig"><img loading="lazy" decoding="async" src="img/perovskite_qd_synthesis_web.jpg" alt="Perovskite quantum dot synthesis in a round-bottom flask with ice bath"><figcaption>Perovskite quantum dot synthesis.</figcaption></figure>
     </div>
   </div>
 </div>
@@ -781,7 +809,7 @@ img { max-width: 100%; }
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photograph" hidden>
   <button type="button" id="lbClose" aria-label="Close">×</button>
-  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <figure><div class="lb-scroll"><img id="lbImg" src="" alt=""></div><figcaption id="lbCap"></figcaption></figure>
 </div>
 
 <footer>
@@ -835,7 +863,7 @@ function memberCard(p){
   if(p.photo){
     av.style.background = "var(--surface-2)";
     var img = document.createElement("img");
-    img.src = p.photo; img.alt = p.name;
+    img.loading = "lazy"; img.src = p.photo; img.alt = p.name;
     img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:50%";
     av.appendChild(img);
   } else {
@@ -1117,17 +1145,22 @@ var PUBS = [
     closeTimer = setTimeout(function(){ group.classList.remove("open"); }, 260);
   }
 
+  /* narrow screens use the Menu button; the submenu is always listed there */
+  var narrow = window.matchMedia("(max-width:1050px)");
+  var lastPointer = "mouse";
+  group.addEventListener("pointerdown", function(e){ lastPointer = e.pointerType; });
   trigger.addEventListener("click", function(e){
-    if(window.innerWidth > 620 && !group.classList.contains("open")){
+    /* touch has no hover: first tap opens the submenu, second tap follows the link */
+    if(!narrow.matches && lastPointer !== "mouse" && !group.classList.contains("open")){
       e.preventDefault();
       openMenu();
       return;
     }
     closeMenu();
   });
-  group.addEventListener("mouseenter", function(){ if(window.innerWidth > 620) openMenu(); });
-  group.addEventListener("mouseleave", scheduleClose);
-  group.addEventListener("focusin", function(){ if(window.innerWidth > 620) openMenu(); });
+  group.addEventListener("pointerenter", function(e){ if(!narrow.matches && e.pointerType === "mouse") openMenu(); });
+  group.addEventListener("pointerleave", function(e){ if(e.pointerType === "mouse") scheduleClose(); });
+  group.addEventListener("focusin", function(e){ if(!narrow.matches && e.target.matches(":focus-visible")) openMenu(); });
   group.addEventListener("focusout", function(e){
     if(!group.contains(e.relatedTarget)) scheduleClose();
   });
@@ -1139,6 +1172,21 @@ var PUBS = [
   });
   Array.prototype.forEach.call(group.querySelectorAll(".submenu a"), function(a){
     a.addEventListener("click", closeMenu);
+  });
+
+  /* Menu button on narrow screens */
+  var bar = document.querySelector(".topbar");
+  var menuBtn = document.getElementById("menuBtn");
+  function setNav(open){
+    bar.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", function(){ setNav(!bar.classList.contains("menu-open")); });
+  nav.addEventListener("click", function(e){ if(e.target.closest("a")) setNav(false); });
+  document.addEventListener("click", function(e){ if(!bar.contains(e.target)) setNav(false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && bar.classList.contains("menu-open")){ setNav(false); menuBtn.focus(); }
   });
 })();
 
@@ -1172,7 +1220,8 @@ var PUBS = [
   var closeBtn = document.getElementById("lbClose");
   var lastFocus = null;
 
-  function open(src, alt, caption){
+  function open(src, alt, caption, wide){
+    lb.classList.toggle("wide", !!wide);
     img.src = src; img.alt = alt || "";
     cap.textContent = caption || "";
     lb.hidden = false; lb.dataset.open = "1";
@@ -1186,10 +1235,10 @@ var PUBS = [
 
   document.addEventListener("click", function(e){
     var t = e.target;
-    if(t && t.tagName === "IMG" && t.closest && t.closest(".gal")){
+    if(t && t.tagName === "IMG" && t.closest && (t.closest(".gal") || t.classList.contains("zoom"))){
       var fig = t.closest("figure");
       var fc = fig ? fig.querySelector("figcaption") : null;
-      open(t.currentSrc || t.src, t.alt, fc ? fc.textContent : "");
+      open(t.currentSrc || t.src, t.alt, fc ? fc.textContent : "", t.classList.contains("zoom"));
       return;
     }
     if(t === lb || t === closeBtn) close();
