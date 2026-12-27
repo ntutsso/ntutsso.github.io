@@ -1,0 +1,24 @@
+/* NTUT SSO Lab • E3-B. The site's manual theme overrides the system. */
+.topbar .brand.sso-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 158px;
+  max-width: 100%;
+  gap: 0;
+}
+.sso-brand img { display: block; width: 100%; height: auto; margin: 0; }
+.sso-brand .sso-on-dark { display: none; }
+:root[data-theme="dark"] .sso-brand .sso-on-light { display: none; }
+:root[data-theme="dark"] .sso-brand .sso-on-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sso-brand .sso-on-light { display: none; }
+  :root:not([data-theme="light"]) .sso-brand .sso-on-dark { display: block; }
+}
+@media (max-width: 620px) {
+  .topbar .brand.sso-brand { width: 139px; }
+}
+@media print {
+  .sso-brand .sso-on-light { display: block !important; }
+  .sso-brand .sso-on-dark { display: none !important; }
+}
