@@ -384,11 +384,22 @@ html, body { margin: 0; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
+<!-- SSO E3-B start -->
+<link rel="stylesheet" href="./assets/sso-b/brand.css">
+<link rel="icon" href="./favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/sso-b/favicon-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./assets/sso-b/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/sso-b/apple-touch-icon.png">
+<link rel="manifest" href="./assets/sso-b/site.webmanifest">
+<!-- SSO E3-B end -->
 </head>
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#/home"><b>SSO Lab</b><span>NTUT · MSE</span></a>
+    <a class="brand sso-brand" href="#/home" aria-label="SSO Lab · NTUT MSE — Home">
+      <img class="sso-on-light" src="./assets/sso-b/brand-light.svg" width="316" height="100" alt="SSO Lab · NTUT MSE">
+      <img class="sso-on-dark" src="./assets/sso-b/brand-dark.svg" width="316" height="100" alt="SSO Lab · NTUT MSE">
+    </a>
     <nav class="main" id="nav">
       <a href="#/home" data-page="home">Home</a>
       <a href="#/about" data-page="about">About Prof. Chen</a>
